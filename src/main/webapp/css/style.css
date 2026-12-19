@@ -709,88 +709,196 @@ tbody tr:last-child td {
 }
 
 
+/* Inicio y administración */
+:where(button).nav-item {
+  background: transparent;
+  border: 0;
+  text-align: left;
+}
+
+.dashboard { min-width: 0; }
+.dashboard .page-header { align-items: center; margin-bottom: 24px; }
+.dashboard h2 { font-size: 18px; letter-spacing: -0.25px; }
+.dashboard a, .auth-card a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-lg);
+  padding: 16px 0;
+  margin-bottom: 28px;
+}
+
+.metric {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.metric + .metric { border-left: 1px solid var(--color-hairline); }
+.metric .label { font-size: 13px; color: var(--color-steel); }
+.metric .value {
+  margin-top: 4px;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  gap: 20px;
+}
+
+.charts .panel { min-width: 0; margin: 0; }
+.charts canvas { max-width: 100%; }
+.dashboard th {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 13px;
+}
+
+.dashboard td { overflow-wrap: anywhere; }
+.dashboard .date, .dashboard .number {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-steel);
+}
+
+@media (max-width: 760px), (min-width: 993px) and (max-width: 1060px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+  .metric:nth-child(odd) { border: 0; }
+  .metric { padding: 0 12px; }
+  .charts .panel { padding: 16px; }
+  .dashboard table, .dashboard tbody { display: block; }
+  .dashboard thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .dashboard tr {
+    display: grid;
+    gap: 6px;
+    padding: 16px;
+  }
+  .dashboard tr + tr { border-top: 1px solid var(--color-hairline); }
+  .dashboard td { border: 0; padding: 0; min-width: 0; }
+  .dashboard td[data-label]:not(:first-child) {
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr);
+    justify-items: start;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .dashboard td[data-label]:not(:first-child)::before {
+    content: attr(data-label);
+    font-size: 13px;
+    color: var(--color-steel);
+    white-space: normal;
+  }
+}
+
 /* Acceso */
 .auth-wrapper {
   min-height: 100vh;
   display: flex;
+  background: var(--color-canvas);
 }
 
 .auth-panel {
-  flex: 1;
-  max-width: 480px;
-  background-color: var(--color-canvas);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-xxl);
-  border-right: 1px solid var(--color-hairline);
+  width: 48%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 32px 24px;
 }
 
-.auth-card {
-  width: 100%;
-  max-width: 380px;
+.auth-card { width: min(100%, 408px); min-width: 0; }
+.auth-card .logo { padding: 0; }
+.auth-card h1 { font-size: 28px; }
+.auth-card p { color: var(--color-steel); margin: 8px 0 20px; }
+.auth-card .auth-link { text-align: center; margin: 20px 0 0; }
+.auth-card .btn { min-height: 44px; }
+.auth-card .role-btn { padding: 10px 4px; min-height: 40px; }
+.auth-card fieldset {
+  border: 0;
+  min-width: 0;
+  margin-bottom: 20px;
+}
+.auth-card legend {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.auth-card fieldset .field { margin-bottom: 12px; }
+.auth-card fieldset .field:last-child, .auth-card .academic-fields .field { margin-bottom: 0; }
+.auth-card small { display: block; font-size: 13px; margin-top: 4px; color: var(--color-steel); }
+.academic-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px;
+  gap: 12px;
 }
 
 .auth-hero {
-  flex: 1.4;
-  background: var(--color-selected);
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: var(--spacing-hero) var(--spacing-section);
-  color: var(--color-ink);
-  position: relative;
+  padding: clamp(48px, 7vw, 120px);
+  background: var(--color-selected);
 }
 
-.auth-hero-tag {
-  background-color: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  padding: 4px 14px;
-  border-radius: var(--radius-full);
-  font-size: var(--text-micro);
-  font-weight: 600;
-  color: var(--color-ink);
-  width: fit-content;
-  margin-bottom: var(--spacing-lg);
-  letter-spacing: 0.2px;
+.auth-hero::before {
+  content: "";
+  width: 72px;
+  height: 72px;
+  background: url("../img/unitalent.svg") center / contain no-repeat;
+  margin-bottom: 24px;
 }
 
-.auth-hero h1 {
-  font-size: var(--text-heading-1);
+.auth-hero h2 {
+  max-width: 16ch;
+  font-size: clamp(36px, 3.6vw, 60px);
   line-height: 1.1;
   letter-spacing: -1px;
-  color: var(--color-ink);
-  margin-bottom: var(--spacing-md);
-  max-width: 540px;
+  color: var(--color-primary-hover);
 }
 
 .auth-hero p {
-  font-size: var(--text-subtitle);
-  line-height: 1.5;
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.55;
   color: var(--color-steel);
-  max-width: 480px;
+  max-width: 40ch;
 }
 
-.auth-stat-box {
-  display: flex;
-  gap: var(--spacing-xxl);
-  margin-top: var(--spacing-xxxl);
-  padding-top: var(--spacing-xxl);
-  border-top: 1px solid rgba(10, 10, 10, 0.08);
-}
-
-.auth-stat-num {
-  font-size: var(--text-heading-3);
-  font-weight: 600;
-  color: var(--color-ink);
-  letter-spacing: -0.5px;
-  display: block;
-}
-
-.auth-stat-lbl {
-  font-size: var(--text-caption);
-  color: var(--color-steel);
+@media (max-width: 420px) {
+  .auth-panel { padding: 24px 16px; }
+  .auth-card .role-btn { font-size: 13px; flex: 1 1 auto; }
+  .academic-fields { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Modals */
@@ -952,6 +1060,6 @@ tbody tr:last-child td {
     display: none;
   }
   .auth-panel {
-    max-width: 100%;
+    width: 100%;
   }
 }

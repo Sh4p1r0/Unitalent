@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Crear cuenta | UniTalent</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <div class="auth-wrapper">
@@ -12,81 +12,77 @@
   <div class="auth-panel">
     <div class="auth-card">
       <div class="logo">
-        <span class="logo-icon">U</span>
+        <span class="logo-icon" aria-hidden="true"></span>
         <span>UniTalent</span>
       </div>
       
-      <h2 style="margin-bottom: var(--spacing-xs); font-size: var(--text-heading-3);">Crear cuenta</h2>
-      <p style="color: var(--color-steel); margin-bottom: var(--spacing-xl); font-size: var(--text-body-sm);">
-        Selecciona tu modalidad de participacion en la red UniTalent.
-      </p>
-
-      <div class="role-selector">
-        <button type="button" class="role-btn active" data-rol="ESTUDIANTE">Estudiante</button>
-        <button type="button" class="role-btn" data-rol="EMPRESA">Empresa</button>
+      <h1>Crea tu cuenta</h1>
+      <p>Elige cómo vas a usar UniTalent.</p>
+      <div class="role-selector" role="group" aria-label="Tipo de cuenta">
+        <button type="button" class="role-btn active" aria-pressed="true" data-rol="ESTUDIANTE">Estudiante</button>
+        <button type="button" class="role-btn" aria-pressed="false" data-rol="EMPRESA">Empresa</button>
       </div>
 
       <form id="registerForm">
-        <div class="field">
-          <label id="labelNombre" for="nombre">Nombre completo</label>
-          <input type="text" id="nombre" required placeholder="Ej. Valeria Ramos">
-        </div>
+        <fieldset>
+          <legend>Datos de acceso</legend>
+          <div class="field">
+            <label id="labelNombre" for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" autocomplete="name" required placeholder="Ej. Valeria Ramos">
+          </div>
 
-        <div class="field">
-          <label for="correo">Correo electronico</label>
-          <input type="email" id="correo" required placeholder="correo@ejemplo.com">
-        </div>
+          <div class="field">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" autocomplete="email" required placeholder="correo@ejemplo.com">
+          </div>
 
-        <div class="field">
-          <label for="contrasena">Contraseña</label>
-          <input type="password" id="contrasena" required minlength="6" placeholder="Minimo 6 caracteres">
-        </div>
-
-        <!-- Campos estudiante -->
-        <div id="camposEstudiante">
-          <div style="display:flex; gap: var(--spacing-md);">
-            <div class="field" style="flex:1;">
-              <label for="carrera">Carrera profesional</label>
-              <input type="text" id="carrera" placeholder="Ej. Ingenieria de Sistemas">
+          <div class="field">
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" autocomplete="new-password" required minlength="6" aria-describedby="claveAyuda">
+            <small id="claveAyuda">Mínimo 6 caracteres.</small>
+          </div>
+        </fieldset>
+        <fieldset id="camposEstudiante">
+          <legend>Datos académicos</legend>
+          <div class="academic-fields">
+            <div class="field">
+              <label for="carrera">Carrera</label>
+              <input type="text" id="carrera" placeholder="Ej. Ingeniería">
             </div>
-            <div class="field" style="width: 100px;">
-              <label for="ciclo">Ciclo</label>
+            <div class="field">
+              <label for="ciclo">Ciclo actual</label>
               <input type="number" id="ciclo" min="1" max="12" placeholder="8">
             </div>
           </div>
-        </div>
+        </fieldset>
 
-        <!-- Campos empresa -->
-        <div id="camposEmpresa" style="display:none;">
+        <fieldset id="camposEmpresa" style="display:none;">
+          <legend>Datos de la empresa</legend>
           <div class="field">
             <label for="nombreEmpresa">Nombre de la empresa</label>
             <input type="text" id="nombreEmpresa" placeholder="Ej. TechNova Solutions">
           </div>
           <div class="field">
             <label for="rubro">Rubro o sector</label>
-            <input type="text" id="rubro" placeholder="Ej. Tecnologia y Software">
+            <input type="text" id="rubro" placeholder="Ej. Tecnología">
           </div>
           <div class="field">
-            <label for="descripcion">Descripcion corporativa</label>
-            <textarea id="descripcion" rows="3" placeholder="Breve perfil y enfoque de la organizacion"></textarea>
+            <label for="descripcion">Descripción de la empresa</label>
+            <textarea id="descripcion" rows="3" placeholder="¿A qué se dedica tu empresa?"></textarea>
           </div>
-        </div>
+        </fieldset>
 
-        <button type="submit" class="btn btn-primary btn-block" style="margin-top: var(--spacing-sm);">Completar registro</button>
+        <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
       </form>
 
-      <p style="text-align: center; margin-top: var(--spacing-xl); color: var(--color-steel); font-size: var(--text-caption);">
-        Ya tienes cuenta? <a href="login.html" style="color: var(--color-ink); font-weight: 600; text-decoration: underline;">Inicia sesion</a>
-      </p>
+      <p class="auth-link">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
     </div>
   </div>
 
-  <div class="auth-hero">
-    <span class="auth-hero-tag">Registro Oficial</span>
-    <h1>Vinculacion estructurada con el sector productivo.</h1>
-    <p>Accede a convocatorias activas, valida competencias academicas y gestiona postulaciones laborales con trazabilidad completa.</p>
-  </div>
-
+  <aside class="auth-hero">
+    <h2>Bolsa de trabajo universitaria</h2>
+    <p>Encuentra prácticas y empleos para tu carrera o publica una oferta para estudiantes.</p>
+  </aside>
 </div>
 
 <script src="js/api.js"></script>
@@ -96,8 +92,10 @@
 
   document.querySelectorAll('.role-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      document.querySelectorAll('.role-btn').forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       rolSeleccionado = btn.dataset.rol;
 
       const esEstudiante = rolSeleccionado === 'ESTUDIANTE';

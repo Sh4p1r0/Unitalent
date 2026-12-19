@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panel de administracion | UniTalent</title>
-<link rel="stylesheet" href="../css/style.css">
+<title>Panel de administración | UniTalent</title>
+<link rel="stylesheet" href="../css/style.css?v=3">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
 <div class="mobile-topbar">
-  <div class="logo" style="margin-bottom:0;"><span class="logo-icon">U</span> UniTalent</div>
-  <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menu">
+  <div class="logo" style="margin-bottom:0;"><span class="logo-icon" aria-hidden="true"></span> UniTalent</div>
+  <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú">
     <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
   </button>
 </div>
@@ -20,28 +20,28 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="logo">
-      <span class="logo-icon">U</span>
+      <span class="logo-icon" aria-hidden="true"></span>
       <span>UniTalent</span>
     </div>
 
-    <div class="sidebar-section-header">Administracion</div>
+    <div class="sidebar-section-header">Administración</div>
     <div class="nav-menu">
-      <div class="nav-item active" data-tab="stats" onclick="mostrarTab('stats')">
+      <button type="button" class="nav-item active" data-tab="stats" onclick="mostrarTab('stats')">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-        <span>Metricas</span>
-      </div>
-      <div class="nav-item" data-tab="estudiantes" onclick="mostrarTab('estudiantes')">
+        <span>Resumen</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="estudiantes" onclick="mostrarTab('estudiantes')">
         <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
         <span>Estudiantes</span>
-      </div>
-      <div class="nav-item" data-tab="empresas" onclick="mostrarTab('empresas')">
+      </button>
+      <button type="button" class="nav-item" data-tab="empresas" onclick="mostrarTab('empresas')">
         <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="22.01"></line><line x1="15" y1="22" x2="15" y2="22.01"></line><line x1="9" y1="18" x2="9" y2="18.01"></line><line x1="15" y1="18" x2="15" y2="18.01"></line><line x1="9" y1="14" x2="9" y2="14.01"></line><line x1="15" y1="14" x2="15" y2="14.01"></line></svg>
         <span>Empresas</span>
-      </div>
-      <div class="nav-item" data-tab="ofertas" onclick="mostrarTab('ofertas')">
+      </button>
+      <button type="button" class="nav-item" data-tab="ofertas" onclick="mostrarTab('ofertas')">
         <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-        <span>Convocatorias</span>
-      </div>
+        <span>Ofertas</span>
+      </button>
     </div>
     
     <div class="sidebar-footer">
@@ -54,52 +54,52 @@
       </div>
       <button onclick="logout()" class="btn btn-outline btn-block btn-sm">
         <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-        <span>Cerrar sesion</span>
+        <span>Cerrar sesión</span>
       </button>
     </div>
   </aside>
 
-  <main class="main-content">
+  <main class="main-content dashboard">
 
-    <!-- Tab Metricas -->
+    <!-- Tab Resumen -->
     <div id="tab-stats">
       <div class="page-header">
         <div>
-          <h1>Panel de administracion</h1>
-          <p>Supervision global del ecosistema y analisis operativo de UniTalent.</p>
+          <h1>Administración</h1>
+
         </div>
       </div>
       
-      <div class="stats-grid">
-        <div class="stat-card">
+      <div class="metrics">
+        <div class="metric">
           <div class="label">Estudiantes registrados</div>
           <div class="value" id="statEstudiantes">-</div>
         </div>
-        <div class="stat-card">
-          <div class="label">Empresas aliadas</div>
+        <div class="metric">
+          <div class="label">Empresas registradas</div>
           <div class="value" id="statEmpresas">-</div>
         </div>
-        <div class="stat-card">
-          <div class="label">Convocatorias publicadas</div>
+        <div class="metric">
+          <div class="label">Ofertas publicadas</div>
           <div class="value" id="statOfertas">-</div>
         </div>
-        <div class="stat-card">
+        <div class="metric">
           <div class="label">Postulaciones totales</div>
           <div class="value" id="statPostulaciones">-</div>
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: var(--spacing-xl); margin-top: var(--spacing-xl);">
+      <div class="charts">
         <div class="panel">
-          <h3 style="margin-bottom: var(--spacing-md); font-size: var(--text-heading-5);">Distribucion por estado de postulacion</h3>
+          <h2>Estado de las postulaciones</h2>
           <div class="chart-container">
-            <canvas id="chartPostulaciones"></canvas>
+            <canvas role="img" id="chartPostulaciones"></canvas>
           </div>
         </div>
         <div class="panel">
-          <h3 style="margin-bottom: var(--spacing-md); font-size: var(--text-heading-5);">Ofertas laborales por modalidad</h3>
+          <h2>Ofertas por modalidad</h2>
           <div class="chart-container">
-            <canvas id="chartOfertas"></canvas>
+            <canvas role="img" id="chartOfertas"></canvas>
           </div>
         </div>
       </div>
@@ -110,25 +110,23 @@
       <div class="page-header">
         <div>
           <h1>Estudiantes registrados</h1>
-          <p>Directorio de talento universitario en la plataforma.</p>
+
         </div>
       </div>
-      <div class="panel">
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>Nombre</th>
-                <th>Correo electronico</th>
-                <th>Carrera profesional</th>
-                <th>Ciclo</th>
-              </tr>
-            </thead>
-            <tbody id="tablaEstudiantes">
-              <tr><td colspan="4" style="color: var(--color-steel);">Cargando registros...</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Correo electrónico</th>
+              <th>Carrera</th>
+              <th>Ciclo</th>
+            </tr>
+          </thead>
+          <tbody id="tablaEstudiantes">
+            <tr><td colspan="4" style="color: var(--color-steel);">Cargando registros...</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -136,26 +134,24 @@
     <div id="tab-empresas" style="display:none;">
       <div class="page-header">
         <div>
-          <h1>Empresas aliadas</h1>
-          <p>Organizaciones registradas con capacidad de publicar convocatorias.</p>
+          <h1>Empresas registradas</h1>
+
         </div>
       </div>
-      <div class="panel">
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>Razon social</th>
-                <th>Rubro</th>
-                <th>Representante</th>
-                <th>Correo de contacto</th>
-              </tr>
-            </thead>
-            <tbody id="tablaEmpresas">
-              <tr><td colspan="4" style="color: var(--color-steel);">Cargando registros...</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Razón social</th>
+              <th>Rubro</th>
+              <th>Representante</th>
+              <th>Correo de contacto</th>
+            </tr>
+          </thead>
+          <tbody id="tablaEmpresas">
+            <tr><td colspan="4" style="color: var(--color-steel);">Cargando registros...</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -163,27 +159,25 @@
     <div id="tab-ofertas" style="display:none;">
       <div class="page-header">
         <div>
-          <h1>Convocatorias laborales</h1>
-          <p>Supervision de todas las vacantes publicadas en UniTalent.</p>
+          <h1>Ofertas publicadas</h1>
+
         </div>
       </div>
-      <div class="panel">
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>Puesto</th>
-                <th>Empresa</th>
-                <th>Modalidad</th>
-                <th>Postulantes</th>
-                <th>Estado</th>
-              </tr>
-            </thead>
-            <tbody id="tablaOfertas">
-              <tr><td colspan="5" style="color: var(--color-steel);">Cargando convocatorias...</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Puesto</th>
+              <th>Empresa</th>
+              <th>Modalidad</th>
+              <th>Postulantes</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tablaOfertas">
+            <tr><td colspan="5" style="color: var(--color-steel);">Cargando ofertas...</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -208,12 +202,29 @@ function mostrarTab(tab) {
   cargarTab(tab);
 }
 
+function nombreModalidad(valor) {
+    return valor === 'Hibrido' ? 'Híbrido' : valor;
+}
+
 function renderCharts(statsData) {
-    Chart.defaults.color = '#5a5a5c';
+    const estilos = getComputedStyle(document.documentElement);
+    const color = nombre => estilos.getPropertyValue('--' + nombre).trim();
+    const estados = new Map([
+        ['Enviada', color('info')],
+        ['Aceptada', color('success')],
+        ['En Proceso', color('warning')],
+        ['Rechazada', color('danger')]
+    ]);
+    const modalidades = new Map([
+        ['Presencial', color('color-primary')],
+        ['Remoto', '#438D89'],
+        ['Híbrido', '#9BCAC2']
+    ]);
+    Chart.defaults.color = color('color-steel');
+    Chart.defaults.animation = false;
     Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
     Chart.defaults.font.size = 12;
 
-    // Postulaciones Bar Chart (Mintlify Palette)
     const ctxPost = document.getElementById('chartPostulaciones');
     if (chartPostulacionesInstance) chartPostulacionesInstance.destroy();
     
@@ -223,19 +234,16 @@ function renderCharts(statsData) {
         postData = Object.values(statsData.postulacionesEstado);
     }
     
+    ctxPost.setAttribute('aria-label', postLabels.map((estado, i) => estado + ': ' + postData[i]).join(', ') || 'Sin postulaciones');
     chartPostulacionesInstance = new Chart(ctxPost, {
         type: 'bar',
         data: {
-            labels: postLabels,
+            labels: postLabels.map(estado => estado === 'En Proceso' ? 'En proceso' : estado),
             datasets: [{
                 label: 'Postulaciones',
                 data: postData,
-                backgroundColor: [
-                    'rgba(55, 114, 207, 0.85)',   // brand tag blue
-                    'rgba(0, 212, 164, 0.85)',    // brand green
-                    'rgba(212, 86, 86, 0.85)',    // brand error red
-                    'rgba(195, 125, 13, 0.85)'    // brand warn amber
-                ],
+                backgroundColor: postLabels.map(estado => estados.get(estado) ?? color('color-steel')),
+                maxBarThickness: 64,
                 borderRadius: 6,
                 borderSkipped: false
             }]
@@ -246,7 +254,7 @@ function renderCharts(statsData) {
             scales: {
                 y: { 
                   beginAtZero: true, 
-                  grid: { color: '#e5e5e5' },
+                  grid: { color: color('color-hairline') },
                   ticks: { precision: 0 }
                 },
                 x: { 
@@ -259,27 +267,23 @@ function renderCharts(statsData) {
         }
     });
 
-    // Ofertas Doughnut Chart (Mintlify Palette)
     const ctxOfer = document.getElementById('chartOfertas');
     if (chartOfertasInstance) chartOfertasInstance.destroy();
 
     let ofLabels = [], ofData = [];
     if (statsData.ofertasModalidad) {
-        ofLabels = Object.keys(statsData.ofertasModalidad);
+        ofLabels = Object.keys(statsData.ofertasModalidad).map(nombreModalidad);
         ofData = Object.values(statsData.ofertasModalidad);
     }
 
+    ctxOfer.setAttribute('aria-label', ofLabels.map((modo, i) => modo + ': ' + ofData[i]).join(', ') || 'Sin ofertas');
     chartOfertasInstance = new Chart(ctxOfer, {
         type: 'doughnut',
         data: {
             labels: ofLabels,
             datasets: [{
                 data: ofData,
-                backgroundColor: [
-                    '#0a0a0a',   // Mintlify primary dark
-                    '#00d4a4',   // Mintlify brand green
-                    '#3772cf'    // Mintlify tag blue
-                ],
+                backgroundColor: ofLabels.map(modo => modalidades.get(modo) ?? color('color-steel')),
                 borderWidth: 2,
                 borderColor: '#ffffff'
             }]
@@ -312,10 +316,10 @@ async function cargarTab(tab) {
       const lista = await Api.get('/UniTalent/api/admin?tipo=estudiantes');
       document.getElementById('tablaEstudiantes').innerHTML = lista.length ? lista.map(e => `
         <tr>
-          <td><strong style="color: var(--color-ink);">${escapeHtml(e.nombre)}</strong></td>
-          <td style="color: var(--color-steel);">${escapeHtml(e.correo)}</td>
-          <td style="color: var(--color-steel);">${escapeHtml(e.carrera || '-')}</td>
-          <td style="font-family: var(--font-family-2); font-size: var(--text-code-sm);">${e.ciclo ?? '-'}</td>
+          <td data-label="Nombre"><strong style="color: var(--color-ink);">${escapeHtml(e.nombre)}</strong></td>
+          <td data-label="Correo electrónico" style="color: var(--color-steel);">${escapeHtml(e.correo)}</td>
+          <td data-label="Carrera" style="color: var(--color-steel);">${escapeHtml(e.carrera || '-')}</td>
+          <td data-label="Ciclo" class="number">${e.ciclo ?? '-'}</td>
         </tr>
       `).join('') : '<tr><td colspan="4" style="text-align:center; padding: var(--spacing-xxl); color: var(--color-steel);">Sin estudiantes registrados.</td></tr>';
     }
@@ -323,10 +327,10 @@ async function cargarTab(tab) {
       const lista = await Api.get('/UniTalent/api/admin?tipo=empresas');
       document.getElementById('tablaEmpresas').innerHTML = lista.length ? lista.map(e => `
         <tr>
-          <td><strong style="color: var(--color-ink);">${escapeHtml(e.nombreEmpresa)}</strong></td>
-          <td><span class="tag">${escapeHtml(e.rubro || '-')}</span></td>
-          <td style="color: var(--color-steel);">${escapeHtml(e.nombre)}</td>
-          <td style="color: var(--color-steel);">${escapeHtml(e.correo)}</td>
+          <td data-label="Razón social"><strong style="color: var(--color-ink);">${escapeHtml(e.nombreEmpresa)}</strong></td>
+          <td data-label="Rubro"><span class="tag">${escapeHtml(e.rubro || '-')}</span></td>
+          <td data-label="Representante" style="color: var(--color-steel);">${escapeHtml(e.nombre)}</td>
+          <td data-label="Correo de contacto" style="color: var(--color-steel);">${escapeHtml(e.correo)}</td>
         </tr>
       `).join('') : '<tr><td colspan="4" style="text-align:center; padding: var(--spacing-xxl); color: var(--color-steel);">Sin empresas registradas.</td></tr>';
     }
@@ -334,13 +338,13 @@ async function cargarTab(tab) {
       const lista = await Api.get('/UniTalent/api/admin?tipo=ofertas');
       document.getElementById('tablaOfertas').innerHTML = lista.length ? lista.map(o => `
         <tr>
-          <td><strong style="color: var(--color-ink);">${escapeHtml(o.titulo)}</strong></td>
-          <td style="color: var(--color-steel);">${escapeHtml(o.nombreEmpresa)}</td>
-          <td><span class="tag">${escapeHtml(o.modalidad || '-')}</span></td>
-          <td style="font-family: var(--font-family-2); font-size: var(--text-code-sm);">${o.totalPostulantes}</td>
-          <td><span class="badge ${o.estado.toLowerCase() === 'activa' ? 'activa' : 'cerrada'}">${escapeHtml(o.estado)}</span></td>
+          <td data-label="Puesto"><strong style="color: var(--color-ink);">${escapeHtml(o.titulo)}</strong></td>
+          <td data-label="Empresa" style="color: var(--color-steel);">${escapeHtml(o.nombreEmpresa)}</td>
+          <td data-label="Modalidad"><span class="tag">${escapeHtml(nombreModalidad(o.modalidad) || '-')}</span></td>
+          <td data-label="Postulantes" class="number">${o.totalPostulantes}</td>
+          <td data-label="Estado"><span class="badge ${o.estado.toLowerCase() === 'activa' ? 'activa' : 'cerrada'}">${escapeHtml(o.estado)}</span></td>
         </tr>
-      `).join('') : '<tr><td colspan="5" style="text-align:center; padding: var(--spacing-xxl); color: var(--color-steel);">Sin convocatorias publicadas.</td></tr>';
+      `).join('') : '<tr><td colspan="5" style="text-align:center; padding: var(--spacing-xxl); color: var(--color-steel);">Sin ofertas publicadas.</td></tr>';
     }
   } catch (e) {
     console.error(e);
