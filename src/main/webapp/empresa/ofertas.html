@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mis ofertas | UniTalent</title>
-<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/style.css?v=2">
 </head>
 <body>
 
 <div class="mobile-topbar">
-  <div class="logo" style="margin-bottom:0;"><span class="logo-icon">U</span> UniTalent</div>
-  <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menu">
+  <div class="logo" style="margin-bottom:0;"><span class="logo-icon" aria-hidden="true"></span> UniTalent</div>
+  <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menú">
     <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
   </button>
 </div>
@@ -19,7 +19,7 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="logo">
-      <span class="logo-icon">U</span>
+      <span class="logo-icon" aria-hidden="true"></span>
       <span>UniTalent</span>
     </div>
 
@@ -27,7 +27,7 @@
     <div class="nav-menu">
       <div class="nav-item" onclick="location.href='dashboard.html'">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-        <span>Dashboard</span>
+        <span>Inicio</span>
       </div>
       <div class="nav-item active" onclick="location.href='ofertas.html'">
         <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
@@ -39,7 +39,7 @@
       </div>
       <div class="nav-item" onclick="location.href='perfil.html'">
         <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="22.01"></line><line x1="15" y1="22" x2="15" y2="22.01"></line><line x1="9" y1="18" x2="9" y2="18.01"></line><line x1="15" y1="18" x2="15" y2="18.01"></line><line x1="9" y1="14" x2="9" y2="14.01"></line><line x1="15" y1="14" x2="15" y2="14.01"></line><line x1="9" y1="10" x2="9" y2="10.01"></line><line x1="15" y1="10" x2="15" y2="10.01"></line><line x1="9" y1="6" x2="9" y2="6.01"></line><line x1="15" y1="6" x2="15" y2="6.01"></line></svg>
-        <span>Perfil corporativo</span>
+        <span>Perfil de empresa</span>
       </div>
     </div>
     
@@ -53,7 +53,7 @@
       </div>
       <button onclick="logout()" class="btn btn-outline btn-block btn-sm">
         <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-        <span>Cerrar sesion</span>
+        <span>Cerrar sesión</span>
       </button>
     </div>
   </aside>
@@ -61,8 +61,8 @@
   <main class="main-content">
     <div class="page-header">
       <div>
-        <h1>Mis ofertas laborales</h1>
-        <p>Publica convocatorias, gestiona vacantes activas y revisa postulantes.</p>
+        <h1>Mis ofertas</h1>
+        <p>Revisa las postulaciones y actualiza tus ofertas.</p>
       </div>
       <button class="btn btn-primary" onclick="abrirModal()">Nueva oferta</button>
     </div>
@@ -74,78 +74,97 @@
 </div>
 
 <!-- Modal crear/editar oferta -->
-<div class="modal-overlay" id="modal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3 id="modalTitulo">Nueva oferta</h3>
-      <button type="button" class="modal-close" onclick="cerrarModal()">&times;</button>
+<dialog class="offer-dialog" id="modal" aria-labelledby="modalTitulo">
+  <div class="modal-header">
+    <h3 id="modalTitulo">Nueva oferta</h3>
+    <button type="button" class="modal-close" aria-label="Cerrar" onclick="cerrarModal()">&times;</button>
+  </div>
+  <form id="ofertaForm">
+    <input type="hidden" id="idOferta">
+    <div class="field">
+      <label for="titulo">Título del puesto</label>
+      <input type="text" id="titulo" required placeholder="Ej. Desarrollador Frontend Jr.">
     </div>
-    <form id="ofertaForm">
-      <input type="hidden" id="idOferta">
+    <div class="field">
+      <label for="descripcion">Descripción del puesto</label>
+      <textarea id="descripcion" rows="5" aria-describedby="ayudaDescripcion" placeholder="¿Qué hará la persona en este puesto?"></textarea>
+      <small id="ayudaDescripcion">Separa las responsabilidades y los requisitos con saltos de línea.</small>
+    </div>
+    <div class="field-row">
       <div class="field">
-        <label for="titulo">Titulo del puesto</label>
-        <input type="text" id="titulo" required placeholder="Ej. Desarrollador Frontend Jr.">
+        <label for="carrera">Carrera solicitada</label>
+        <input type="text" id="carrera" placeholder="Ej. Ingeniería de Sistemas">
       </div>
       <div class="field">
-        <label for="descripcion">Descripcion del puesto</label>
-        <textarea id="descripcion" rows="3" placeholder="Responsabilidades, requisitos y perfil profesional esperado..."></textarea>
-      </div>
-      <div class="field-row">
-        <div class="field" style="flex: 1;">
-          <label for="carrera">Carrera solicitada</label>
-          <input type="text" id="carrera" placeholder="Ej. Ingenieria de Sistemas">
-        </div>
-        <div class="field" style="width: 150px;">
-          <label for="modalidad">Modalidad</label>
-          <select id="modalidad">
-            <option value="Presencial">Presencial</option>
-            <option value="Remoto">Remoto</option>
-            <option value="Hibrido">Hibrido</option>
-          </select>
-        </div>
-      </div>
-      <div class="field" id="campoEstado" style="display:none;">
-        <label for="estado">Estado de la convocatoria</label>
-        <select id="estado">
-          <option value="Activa">Activa</option>
-          <option value="Cerrada">Cerrada</option>
+        <label for="modalidad">Modalidad</label>
+        <select id="modalidad">
+          <option value="Presencial">Presencial</option>
+          <option value="Remoto">Remoto</option>
+          <option value="Hibrido">Híbrido</option>
         </select>
       </div>
-      <button type="submit" class="btn btn-primary btn-block" style="margin-top: var(--spacing-md);">Guardar oferta</button>
-    </form>
-  </div>
-</div>
+    </div>
+    <div class="field" id="campoEstado" style="display:none;">
+      <label for="estado">Estado de la oferta</label>
+      <select id="estado">
+        <option value="Activa">Activa</option>
+        <option value="Cerrada">Cerrada</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" onclick="cerrarModal()">Cancelar</button>
+      <button type="submit" class="btn btn-primary">Guardar oferta</button>
+    </div>
+  </form>
+</dialog>
 
 <script src="../js/api.js"></script>
 <script src="../js/app.js"></script>
 <script>
 let ofertas = [];
 
+const formatoFecha = new Intl.DateTimeFormat('es-PE', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+});
+
+function fechaPublicada(valor) {
+  const fecha = new Date(valor);
+  return valor && !isNaN(fecha) ? formatoFecha.format(fecha) : (valor || '');
+}
+
 async function cargarOfertas() {
   ofertas = await Api.get('/UniTalent/api/ofertas');
   const list = document.getElementById('jobList');
 
   if (ofertas.length === 0) {
-    list.innerHTML = '<div class="empty-state">Aun no has publicado ofertas. Crea tu primera convocatoria con el boton "Nueva oferta".</div>';
+    list.innerHTML = '<div class="empty-state">Aún no has publicado ofertas. Selecciona «Nueva oferta» para crear la primera.</div>';
     return;
   }
 
+  // Mantener las descripciones abiertas al refrescar la lista.
+  const abiertas = new Set(Array.from(list.querySelectorAll('details[open]'), d => d.dataset.oferta));
   list.innerHTML = ofertas.map(o => `
-    <div class="job-card">
-      <h3>${escapeHtml(o.titulo)}</h3>
-      <div class="company">Publicado ${escapeHtml(o.fechaPublicacion)} · ${o.totalPostulantes} postulante(s)</div>
-      <div class="desc">${escapeHtml(o.descripcion || 'Sin descripcion adicional.')}</div>
-      <div class="tags">
-        ${o.carrera ? `<span class="tag">${escapeHtml(o.carrera)}</span>` : ''}
-        ${o.modalidad ? `<span class="tag">${escapeHtml(o.modalidad)}</span>` : ''}
+    <article class="job-card">
+      <div class="job-heading">
+        <h2>${escapeHtml(o.titulo)}</h2>
         <span class="badge ${o.estado === 'Activa' ? 'activa' : 'cerrada'}">${escapeHtml(o.estado)}</span>
       </div>
+      <div class="job-meta">
+        <strong>${escapeHtml(String(o.totalPostulantes))} ${Number(o.totalPostulantes) === 1 ? 'postulante' : 'postulantes'}</strong>
+        ${o.modalidad ? `<span class="job-mode">${escapeHtml(o.modalidad === 'Hibrido' ? 'Híbrido' : o.modalidad)}</span>` : ''}
+        ${o.carrera ? `<span>${escapeHtml(o.carrera)}</span>` : ''}
+        ${o.fechaPublicacion ? `<time datetime="${escapeHtml(o.fechaPublicacion)}">Publicada el ${escapeHtml(fechaPublicada(o.fechaPublicacion))}</time>` : ''}
+      </div>
+      ${o.descripcion ? `<details data-oferta="${o.idOferta}" ${abiertas.has(String(o.idOferta)) ? 'open' : ''}>
+        <summary>Descripción del puesto</summary>
+        <div class="desc">${escapeHtml(o.descripcion)}</div>
+      </details>` : ''}
       <div class="actions">
+        <button class="btn btn-primary btn-sm" onclick="location.href='postulantes.html?idOferta=${o.idOferta}'">Ver postulantes</button>
         <button class="btn btn-outline btn-sm" onclick="editarOferta(${o.idOferta})">Editar</button>
-        <button class="btn btn-outline btn-sm" onclick="location.href='postulantes.html?idOferta=${o.idOferta}'">Postulantes</button>
         <button class="btn btn-danger btn-sm" onclick="eliminarOferta(${o.idOferta})">Eliminar</button>
       </div>
-    </div>
+    </article>
   `).join('');
 }
 
@@ -154,7 +173,7 @@ function abrirModal() {
   document.getElementById('ofertaForm').reset();
   document.getElementById('idOferta').value = '';
   document.getElementById('campoEstado').style.display = 'none';
-  document.getElementById('modal').classList.add('open');
+  document.getElementById('modal').showModal();
 }
 
 function editarOferta(id) {
@@ -168,15 +187,15 @@ function editarOferta(id) {
   document.getElementById('modalidad').value = o.modalidad || 'Presencial';
   document.getElementById('estado').value = o.estado || 'Activa';
   document.getElementById('campoEstado').style.display = 'block';
-  document.getElementById('modal').classList.add('open');
+  document.getElementById('modal').showModal();
 }
 
 function cerrarModal() {
-  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modal').close();
 }
 
 async function eliminarOferta(id) {
-  if (!confirm('Deseas eliminar esta oferta? Esta accion no se puede deshacer.')) return;
+  if (!confirm('¿Deseas eliminar esta oferta? Esta acción no se puede deshacer.')) return;
   try {
     await Api.del('/UniTalent/api/ofertas?id=' + id);
     showToast('Oferta eliminada correctamente', 'success');
