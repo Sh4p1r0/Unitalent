@@ -1,74 +1,133 @@
-# UniTalent - Plataforma Inteligente de Vinculación Laboral Universitaria
+# UniTalent
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![Tomcat](https://img.shields.io/badge/Apache_Tomcat-F8DC75?style=for-the-badge&logo=apache-tomcat&logoColor=black)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+Bolsa de trabajo universitaria para buscar prácticas y empleos, publicar vacantes y seguir cada postulación desde el envío hasta la decisión de la empresa.
 
-**UniTalent** Es una solución tecnológica web diseñada para conectar de manera eficiente a estudiantes universitarios con empresas empleadoras, facilitando la inserción al mercado laboral preprofesional y profesional mediante una arquitectura de persistencia políglota (**SQL + NoSQL**).
+![Inicio de sesión de UniTalent con selector de perfil](docs/screenshots/login.png)
 
----
+## Funciones por perfil
 
-## Características Principales
+| Perfil | Qué puede hacer |
+| --- | --- |
+| Estudiante | Filtrar ofertas por puesto, carrera y modalidad, postular, consultar el estado de cada solicitud y actualizar su perfil, CV y preferencias. |
+| Empresa | Publicar y editar ofertas, cerrar convocatorias, consultar postulantes y actualizar el estado de cada candidatura. |
+| Administrador | Consultar los directorios de estudiantes y empresas, revisar las ofertas y comparar las postulaciones por estado y las vacantes por modalidad. |
 
-- **Arquitectura Híbrida de Persistencia (Políglota):**
-  - **PostgreSQL (Relacional):** Gestión estructurada de usuarios, estudiantes, empresas, vacantes y postulaciones con integridad referencial, transacciones atómicas (ACID), procedimientos almacenados (`PL/pgSQL`) y triggers de validación activa.
-  - **MongoDB (NoSQL):** Almacenamiento ágil y semiestructurado de historiales de búsqueda y preferencias laborales dinámicas (modalidades y áreas de interés).
-- **Filtro Inteligente de Ofertas:** Las ofertas laborales se adaptan y priorizan automáticamente según las preferencias registradas en MongoDB de cada estudiante.
-- **Múltiples Roles de Usuario:**
-  - **Estudiantes:** Búsqueda avanzada de empleo, gestión de perfil, postulación a ofertas y seguimiento de estado en tiempo real.
-  - **Empresas:** Publicación y edición de vacantes, revisión de postulantes y cambio de estado de solicitudes.
-  - **Administradores:** Control integral del sistema y visualización de métricas generales.
-- **Dashboards Interactivos con Chart.js:** Gráficos estadísticos dinámicos en tiempo real sobre postulaciones por estado y ofertas por modalidad.
-- **Auto-actualización en Tiempo Real:** Las tablas y métricas se refrescan automáticamente cada 15 segundos sin necesidad de recargar la página (`F5`).
-- **Seguridad:** Cifrado de contraseñas mediante hashing **SHA-256** con sal (*salt*) aleatoria de 16 bytes.
-- **Interfaz Moderna y Responsiva:** Diseño contemporáneo con soporte nativo para Modo Oscuro / Modo Claro y adaptable a dispositivos móviles.
+## Galería
 
----
+Las cinco capturas se tomaron en escritorio a 1440 × 900. Abre cada imagen para verla a tamaño completo.
 
-## Arquitectura del Software
+| [Inicio de sesión](docs/screenshots/login.png) | [Actividad del estudiante](docs/screenshots/estudiante-dashboard.png) |
+| --- | --- |
+| ![Acceso por perfil](docs/screenshots/login.png) | ![Indicadores y últimas postulaciones](docs/screenshots/estudiante-dashboard.png) |
+| **[Búsqueda de ofertas](docs/screenshots/estudiante-ofertas.png)** | **[Gestión de ofertas](docs/screenshots/empresa-ofertas.png)** |
+| ![Filtros y descripción de una vacante](docs/screenshots/estudiante-ofertas.png) | ![Oferta de empresa con acciones de gestión](docs/screenshots/empresa-ofertas.png) |
 
-El sistema sigue el patrón de diseño por capas estándar de **Java EE (Servlets)**:
+**[Administración](docs/screenshots/admin-dashboard.png)**
 
+![Gráficos de postulaciones y modalidades con una muestra de las ofertas publicadas](docs/screenshots/admin-dashboard.png)
+
+Las capturas corresponden a una instalación local con datos distintos a los de la demo. El nombre del representante se anonimizó. La imagen de administración reúne el resumen y tres filas de la pestaña Ofertas, que en la aplicación se consultan por separado.
+
+## Tecnologías
+
+| Componente | Implementación |
+| --- | --- |
+| Servidor | Java 21, Java Servlets, Apache Tomcat y Gson. Maven empaqueta la aplicación como WAR y el proyecto configura la compilación para Java 11. |
+| Datos relacionales | PostgreSQL local o en Supabase, con acceso mediante JDBC. Almacena usuarios, perfiles, ofertas y postulaciones. |
+| Datos documentales | MongoDB local o MongoDB Atlas para preferencias e historial de búsquedas. |
+| Interfaz | HTML, CSS y JavaScript estáticos. Chart.js dibuja los gráficos del panel administrativo. |
+
+## Ejecución local
+
+Necesitas un JDK 21 con `JAVA_HOME` configurado, PostgreSQL y MongoDB. Puedes usar servicios alojados o instancias locales. El repositorio incluye Maven Wrapper. Los ejemplos usan PowerShell, `psql` y `mongosh`. La primera ejecución descarga dependencias y el navegador necesita conexión para cargar Chart.js y las fuentes externas.
+
+### 1. Configurar las conexiones
+
+Desde la raíz del repositorio, crea tu archivo local si todavía no existe.
+
+```powershell
+if (-not (Test-Path src/main/resources/db.properties)) {
+    Copy-Item src/main/resources/db.properties.example src/main/resources/db.properties
+}
 ```
-UniTalent/
-├── BASE DE DATOS - PostgreSQL - MongoDB/ # Scripts DDL, procedimientos, triggers y setup NoSQL
-├── src/main/java/com/unitalent/
-│   ├── dao/          # Capa de acceso a datos (JDBC PreparedStatement y MongoDB Driver)
-│   ├── db/           # Conexiones gestionadas a PostgreSQL y MongoDB Atlas
-│   ├── model/        # Entidades del dominio (POJOs)
-│   ├── servlet/      # Controladores REST (/api/login, /api/ofertas, etc.)
-│   └── util/         # Utilidades de seguridad (PasswordUtil) y JSON (JsonUtil)
-└── src/main/webapp/  # Frontend desacoplado (HTML5, CSS3, JS puro y Chart.js)
+
+Edita `src/main/resources/db.properties` con los valores de **tus propias bases de prueba**.
+
+| Propiedades | Valor |
+| --- | --- |
+| `postgres.host`, `postgres.port`, `postgres.db` | Servidor, puerto y base de datos de PostgreSQL. |
+| `postgres.user`, `postgres.password` | Usuario y contraseña de PostgreSQL. |
+| `postgres.ssl` | Usa `true` si el proveedor exige SSL. |
+| `mongo.uri`, `mongo.db` | URI privada de MongoDB y nombre de la base. Para el ejemplo usa `unitalent` en una instancia de prueba. |
+
+El servidor lee estas propiedades desde el archivo. Git lo ignora. Mantén las credenciales fuera del repositorio y evita distribuir un WAR que contenga tu configuración privada.
+
+### 2. Preparar PostgreSQL
+
+**Usa una base vacía y aislada.** El archivo `schema.sql` elimina las tablas existentes antes de crearlas. Comprueba la conexión antes de ejecutarlo. Los comandos suponen una base de prueba llamada `unitalent_demo` y un usuario con permiso para crear tablas y funciones.
+
+```powershell
+Set-Location 'BASE DE DATOS - PostgreSQL - MongoDB'
+psql -d unitalent_demo -c "\conninfo"
 ```
 
----
+Una vez confirmado el destino, ejecuta los tres archivos en orden.
 
-## Puesta en Marcha Local
+```powershell
+psql -d unitalent_demo -v ON_ERROR_STOP=1 -f schema.sql -f procedimientos.sql -f seed_demo.sql
+```
 
-### Prerrequisitos
-- **Java JDK** (versión 17 o superior)
-- **Apache Maven** (incluido mediante Maven Wrapper `mvnw`)
-- Instancia activa de **PostgreSQL** y **MongoDB** (locales o en la nube)
+En Supabase también puedes ejecutar cada archivo en el editor SQL de un proyecto vacío. Omite `setup_completo.sql` en esta ruta, ya que incluye otro conjunto de datos.
 
-### Ejecución Rápida en Windows
-1. Clona este repositorio:
-   ```bash
-   git clone https://github.com/Sh4p1r0/Unitalent.git
-   ```
-2. Ejecuta el iniciador automático:
-   - Haz doble clic en el archivo `start_app.cmd` o ejecútalo desde terminal:
-     ```cmd
-     start_app.cmd
-     ```
-3. Abre tu navegador en:
-   ```
-   http://localhost:8080/UniTalent/
-   ```
+La demo crea un estudiante, un administrador, cuatro empresas, siete ofertas y cuatro postulaciones. Los estados almacenados son `Enviada`, `En Proceso`, `Aceptada` y `Rechazada`. El script de datos rechaza la carga si ya existen usuarios.
 
----
+### 3. Preparar MongoDB
 
-## Desarrolladores (Proyecto Académico)
+Desde la misma carpeta, abre `mongosh` con tu conexión de prueba. Para una instancia local con la configuración predeterminada basta con ejecutar `mongosh`.
 
-Proyecto final desarrollado para la carrera de **Ingeniería de Sistemas e Informática** - Universidad Tecnológica del Perú (UTP).
+En la consola de MongoDB, selecciona una base vacía y ejecuta las instrucciones de `mongo_setup.js` para crear las colecciones e índices. Si elegiste otro nombre en `mongo.db`, ajusta la primera línea.
+
+```javascript
+use unitalent
+db.createCollection("historial_busquedas")
+db.createCollection("preferencias")
+db.historial_busquedas.createIndex({ id_estudiante: 1 })
+db.preferencias.createIndex({ id_estudiante: 1 }, { unique: true })
+```
+
+Para cargar la copia documental de las siete ofertas, ejecuta una vez en la misma sesión de `mongosh` lo siguiente.
+
+```javascript
+const demo = JSON.parse(fs.readFileSync("seed_demo_ofertas.json", "utf8"))
+db.ofertas.insertMany(demo.ofertas)
+db.ofertas.countDocuments()
+```
+
+La colección `ofertas` es una muestra opcional para explorar en MongoDB. La aplicación consulta las vacantes en PostgreSQL. Ambas copias son independientes.
+
+### 4. Iniciar Tomcat
+
+Sal de `mongosh` con `exit` y vuelve a la raíz del proyecto.
+
+```powershell
+Set-Location ..
+.\mvnw.cmd tomcat7:run
+```
+
+En Linux o macOS, ejecuta `sh ./mvnw tomcat7:run` desde la raíz. Abre [UniTalent en localhost](http://localhost:8080/UniTalent/login.html) cuando Tomcat termine de arrancar. Para detenerlo, pulsa `Ctrl+C`.
+
+## Cuentas de prueba
+
+Estas cuentas ficticias se crean con `seed_demo.sql`. La contraseña es pública y solo sirve para una instalación aislada de demostración.
+
+| Perfil | Correo | Contraseña de demostración |
+| --- | --- | --- |
+| Estudiante | `estudiante@unitalent.example` | `CampusDemo!27` |
+| Empresa · Estudio Mirador | `empresa@unitalent.example` | `CampusDemo!27` |
+| Administrador | `admin@unitalent.example` | `CampusDemo!27` |
+
+Para comprobar la carga, entra como estudiante y revisa las cuatro postulaciones. Luego inicia sesión como empresa para consultar las tres vacantes de Estudio Mirador. En Administración encontrarás el resumen de las siete ofertas.
+
+## Contexto académico
+
+Proyecto final de Ingeniería de Sistemas e Informática de la Universidad Tecnológica del Perú (UTP).

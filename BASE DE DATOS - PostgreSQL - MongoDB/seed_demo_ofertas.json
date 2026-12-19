@@ -1,0 +1,75 @@
+{
+  "_comentario": "En mongosh, selecciona una base vacía de demostración y ejecuta desde esta carpeta: db.ofertas.insertMany(JSON.parse(fs.readFileSync('seed_demo_ofertas.json', 'utf8')).ofertas)",
+  "ofertas": [
+    {
+      "_id": "UT-DEMO-01",
+      "empresa": "Estudio Mirador",
+      "titulo": "Practicante de desarrollo web",
+      "carrera": "Ingeniería de Sistemas",
+      "modalidad": "Hibrido",
+      "estado": "Activa",
+      "fecha_publicacion": "2026-11-27",
+      "descripcion": "Crea herramientas para que los docentes organicen las tutorías del semestre.\n\nResponsabilidades\n• Construir formularios accesibles con HTML y JavaScript.\n• Probar los cambios con el equipo de diseño y documentar errores.\n\nRequisitos\nConocimientos de Git, CSS y consumo de APIs.\n\n24 horas semanales · Dos días en Lima."
+    },
+    {
+      "_id": "UT-DEMO-02",
+      "empresa": "Vía Circular",
+      "titulo": "Asistente de análisis de datos",
+      "carrera": "Estadística",
+      "modalidad": "Remoto",
+      "estado": "Activa",
+      "fecha_publicacion": "2026-11-25",
+      "descripcion": "Ayuda a entender cómo cambian los viajes al campus a lo largo del día.\n\nResponsabilidades\n• Depurar registros de viajes con SQL.\n• Preparar un informe de demanda por ruta y horario.\n\nRequisitos\nManejo básico de Python y hojas de cálculo.\n\n20 horas semanales · Horario flexible."
+    },
+    {
+      "_id": "UT-DEMO-03",
+      "empresa": "Tinta Norte",
+      "titulo": "Practicante de diseño editorial",
+      "carrera": "Diseño Gráfico",
+      "modalidad": "Presencial",
+      "estado": "Activa",
+      "fecha_publicacion": "2026-11-23",
+      "descripcion": "Trabaja en la próxima colección de guías ilustradas para bibliotecas escolares.\n\nResponsabilidades\n• Diagramar capítulos y preparar originales para imprenta.\n• Revisar el contraste y la legibilidad de las ilustraciones.\n\nRequisitos\nPortafolio académico y manejo de InDesign.\n\n25 horas semanales · Arequipa."
+    },
+    {
+      "_id": "UT-DEMO-04",
+      "empresa": "Estudio Mirador",
+      "titulo": "Practicante de calidad de software",
+      "carrera": "Ingeniería de Sistemas",
+      "modalidad": "Remoto",
+      "estado": "Activa",
+      "fecha_publicacion": "2026-11-21",
+      "descripcion": "Prueba el aula virtual antes del inicio de clases.\n\nResponsabilidades\n• Diseñar casos de prueba para matrículas y evaluaciones.\n• Registrar incidencias reproducibles y verificar las correcciones.\n\nRequisitos\nNociones de pruebas funcionales y consultas SQL.\n\n20 horas semanales · Turno de mañana."
+    },
+    {
+      "_id": "UT-DEMO-05",
+      "empresa": "Brote Andino",
+      "titulo": "Practicante de sistemas de riego",
+      "carrera": "Ingeniería Electrónica",
+      "modalidad": "Presencial",
+      "estado": "Activa",
+      "fecha_publicacion": "2026-11-19",
+      "descripcion": "Participa en el seguimiento del consumo de agua en parcelas experimentales.\n\nResponsabilidades\n• Calibrar sensores de humedad con supervisión técnica.\n• Comparar las lecturas de campo con los datos del sistema.\n\nRequisitos\nElectrónica básica y programación de microcontroladores.\n\n24 horas semanales · Trujillo."
+    },
+    {
+      "_id": "UT-DEMO-06",
+      "empresa": "Vía Circular",
+      "titulo": "Practicante de desarrollo móvil",
+      "carrera": "Ingeniería de Sistemas",
+      "modalidad": "Hibrido",
+      "estado": "Activa",
+      "fecha_publicacion": "2026-11-17",
+      "descripcion": "Mejora el planificador de rutas para estudiantes que combinan bicicleta y autobús.\n\nResponsabilidades\n• Implementar vistas de paradas y recorridos.\n• Comprobar el comportamiento de la aplicación sin conexión.\n\nRequisitos\nUn proyecto académico en Android o Flutter.\n\n25 horas semanales · Lima."
+    },
+    {
+      "_id": "UT-DEMO-07",
+      "empresa": "Estudio Mirador",
+      "titulo": "Asistente de soporte universitario",
+      "carrera": "Ingeniería de Sistemas",
+      "modalidad": "Hibrido",
+      "estado": "Activa",
+      "fecha_publicacion": "2026-11-15",
+      "descripcion": "Acompaña a estudiantes y docentes en sus primeras semanas de uso del campus virtual.\n\nResponsabilidades\n• Resolver consultas y clasificar incidencias.\n• Actualizar las guías de uso con ejemplos breves.\n\nRequisitos\nComunicación escrita y nociones de redes.\n\n20 horas semanales · Lima."
+    }
+  ]
+}

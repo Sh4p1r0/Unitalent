@@ -56,28 +56,46 @@ public class OfertaServlet extends HttpServlet {
             
             boolean hayFiltros = (texto != null && !texto.isEmpty()) || (carrera != null && !carrera.isEmpty()) || (modalidad != null && !modalidad.isEmpty());
 
+            boolean usandoPreferencias = false;
             if (!hayFiltros && session != null && "ESTUDIANTE".equals(rol)) {
-                // Aplicar preferencias de MongoDB automáticamente si no hay filtros explícitos
+                // Aplicar preferencias de MongoDB automáticamente si no hay filtros explícitos.
+                // Si MongoDB falla, seguimos mostrando las ofertas de PostgreSQL sin filtros.
                 int idEstudiante = (int) session.getAttribute("idEstudiante");
-                org.bson.Document prefs = historialDAO.obtenerPreferencias(idEstudiante);
-                if (prefs != null) {
-                    modalidad = prefs.getString("modalidad");
-                    List<String> areas = prefs.getList("areas", String.class);
-                    if (areas != null && !areas.isEmpty()) {
-                        // Tomamos el primer área como carrera para el filtro simple
-                        carrera = areas.get(0);
+                try {
+                    org.bson.Document prefs = historialDAO.obtenerPreferencias(idEstudiante);
+                    if (prefs != null) {
+                        modalidad = prefs.getString("modalidad");
+                        List<String> areas = prefs.getList("areas", String.class);
+                        if (areas != null && !areas.isEmpty()) {
+                            // La primera área de interés se usa como palabra clave en el titulo/descripcion
+                            texto = areas.get(0);
+                        }
+                        usandoPreferencias = true;
                     }
+                } catch (Exception e) {
+                    System.err.println("No se pudieron leer las preferencias en MongoDB: " + e.getMessage());
                 }
             }
 
             List<Oferta> lista = ofertaDAO.buscar(texto, carrera, modalidad);
-            JsonUtil.sendJson(resp, 200, lista);
 
-            // Registrar búsqueda en MongoDB si el estudiante está logueado y mandó algún filtro explícito
+            // Si las preferencias guardadas no coinciden con ninguna oferta, mostramos todas las activas.
+            if (lista.isEmpty() && usandoPreferencias) {
+                lista = ofertaDAO.buscar(null, null, null);
+            }
+
+            // Registrar búsqueda en MongoDB si el estudiante está logueado y mandó algún filtro explícito.
+            // Si falla, no afecta la respuesta de las ofertas.
             if (session != null && "ESTUDIANTE".equals(rol) && hayFiltros) {
                 int idEstudiante = (int) session.getAttribute("idEstudiante");
-                historialDAO.registrarBusqueda(idEstudiante, texto, carrera, modalidad);
+                try {
+                    historialDAO.registrarBusqueda(idEstudiante, texto, carrera, modalidad);
+                } catch (Exception e) {
+                    System.err.println("No se pudo registrar la busqueda en MongoDB: " + e.getMessage());
+                }
             }
+
+            JsonUtil.sendJson(resp, 200, lista);
 
         } catch (Exception e) {
             e.printStackTrace();
