@@ -45,7 +45,7 @@ public class PreferenciasServlet extends HttpServlet {
             JsonUtil.sendJson(resp, 200, out);
         } catch (Exception e) {
             e.printStackTrace();
-            JsonUtil.sendError(resp, 500, "Error al obtener preferencias: " + e.getMessage());
+            JsonUtil.sendError(resp, 503, "No se pudo consultar MongoDB. Intenta nuevamente.");
         }
     }
 
@@ -68,7 +68,7 @@ public class PreferenciasServlet extends HttpServlet {
             JsonUtil.sendJson(resp, 200, Map.of("ok", true, "message", "Preferencias guardadas."));
         } catch (Exception e) {
             e.printStackTrace();
-            JsonUtil.sendError(resp, 500, "Error al guardar preferencias: " + e.getMessage());
+            JsonUtil.sendError(resp, 503, "No se pudieron guardar las preferencias en MongoDB. Intenta nuevamente.");
         }
     }
 }

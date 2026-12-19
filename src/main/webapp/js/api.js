@@ -1,19 +1,37 @@
 // Pequeña utilería para llamar a los servlets del backend en formato JSON.
 const Api = {
+  timeoutMs: 10000, // si el servidor no responde en 10s, avisamos al usuario
+
   async request(method, url, body) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+
     const opts = {
       method,
       headers: { 'Content-Type': 'application/json; charset=UTF-8' },
-      credentials: 'same-origin' // envía la cookie de sesión (JSESSIONID)
+      credentials: 'same-origin', // envía la cookie de sesión (JSESSIONID)
+      signal: controller.signal
     };
     if (body !== undefined) opts.body = JSON.stringify(body);
 
-    const res = await fetch(url, opts);
+    let res;
+    try {
+      res = await fetch(url, opts);
+    } catch (err) {
+      console.error('[Api] Falló ' + method + ' ' + url, err);
+      if (err.name === 'AbortError') {
+        throw new Error('La solicitud tardó demasiado. Verifica tu conexión e intenta de nuevo.');
+      }
+      throw new Error('No se pudo conectar con el servidor. Verifica que la aplicación esté encendida.');
+    } finally {
+      clearTimeout(timer);
+    }
+
     let data = null;
     try { data = await res.json(); } catch (e) { /* respuesta vacía */ }
 
     if (!res.ok) {
-      const message = (data && data.error) ? data.error : 'Ocurrió un error inesperado.';
+      const message = (data && data.error) ? data.error : 'Ocurrió un error inesperado (HTTP ' + res.status + ').';
       throw new Error(message);
     }
     return data;

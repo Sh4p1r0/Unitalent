@@ -96,6 +96,7 @@
 let misPostulaciones = [];
 
 async function cargarOfertas() {
+  const list = document.getElementById('jobList');
   const q = document.getElementById('q').value.trim();
   const carrera = document.getElementById('carrera').value.trim();
   const modalidad = document.getElementById('modalidad').value;
@@ -105,17 +106,18 @@ async function cargarOfertas() {
   if (carrera) params.set('carrera', carrera);
   if (modalidad) params.set('modalidad', modalidad);
 
-  const ofertas = await Api.get('/UniTalent/api/ofertas?' + params.toString());
-  const list = document.getElementById('jobList');
+  try {
+    const ofertas = await Api.get('/UniTalent/api/ofertas?' + params.toString());
+    if (!Array.isArray(ofertas)) throw new Error('Respuesta inesperada del servidor.');
 
-  if (ofertas.length === 0) {
-    list.innerHTML = '<div class="empty-state">No se encontraron convocatorias con esos criterios de busqueda.</div>';
-    return;
-  }
+    if (ofertas.length === 0) {
+      list.innerHTML = '<div class="empty-state">No se encontraron convocatorias con esos criterios de busqueda.</div>';
+      return;
+    }
 
-  const idsPostulados = new Set(misPostulaciones.map(p => p.idOferta));
+    const idsPostulados = new Set(misPostulaciones.map(p => p.idOferta));
 
-  list.innerHTML = ofertas.map(o => `
+    list.innerHTML = ofertas.map(o => `
     <div class="job-card">
       <h3>${escapeHtml(o.titulo)}</h3>
       <div class="company">${escapeHtml(o.nombreEmpresa)} · Publicado ${escapeHtml(o.fechaPublicacion)}</div>
@@ -132,6 +134,11 @@ async function cargarOfertas() {
       </div>
     </div>
   `).join('');
+  } catch (e) {
+    console.error('Error al cargar ofertas:', e);
+    list.innerHTML = `<div class="empty-state">No se pudieron cargar las ofertas: ${escapeHtml(e.message)} ` +
+      `<button class="btn btn-outline btn-sm" onclick="cargarOfertas()">Reintentar</button></div>`;
+  }
 }
 
 async function postular(idOferta, btn) {
@@ -140,28 +147,46 @@ async function postular(idOferta, btn) {
   try {
     await Api.post('/UniTalent/api/postulaciones', { idOferta });
     showToast('Postulacion enviada correctamente', 'success');
-    misPostulaciones = await Api.get('/UniTalent/api/postulaciones');
-    cargarOfertas();
   } catch (e) {
+    console.error('Error al postular:', e);
     showToast(e.message, 'error');
     btn.disabled = false;
     btn.textContent = 'Postular ahora';
+    return;
   }
+
+  try {
+    misPostulaciones = await Api.get('/UniTalent/api/postulaciones');
+  } catch (e) {
+    console.error('Error al actualizar postulaciones:', e);
+    showToast('La postulacion se envio, pero no se pudo actualizar la lista.', 'error');
+  }
+  await cargarOfertas();
 }
 
 (async () => {
   const session = await requireSession('ESTUDIANTE');
   if (!session) return;
 
-  misPostulaciones = await Api.get('/UniTalent/api/postulaciones');
+  try {
+    misPostulaciones = await Api.get('/UniTalent/api/postulaciones');
+  } catch (e) {
+    console.error('Error al cargar postulaciones:', e);
+    misPostulaciones = [];
+    showToast('No se pudieron cargar tus postulaciones. Se muestran las ofertas igualmente.', 'error');
+  }
   await cargarOfertas();
 
   document.getElementById('btnBuscar').addEventListener('click', cargarOfertas);
   document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') cargarOfertas(); });
   
   setInterval(async () => {
-    misPostulaciones = await Api.get('/UniTalent/api/postulaciones');
-    cargarOfertas();
+    try {
+      misPostulaciones = await Api.get('/UniTalent/api/postulaciones');
+    } catch (e) {
+      console.error('Error al actualizar postulaciones:', e);
+    }
+    await cargarOfertas();
   }, 15000);
 })();
 </script>

@@ -136,7 +136,10 @@ async function cargar() {
       `).join('');
     }
   } catch (e) {
-    console.error(e);
+    console.error('Error al cargar el panel del estudiante:', e);
+    document.getElementById('tablaRecientes').innerHTML =
+      `<tr><td colspan="4" style="color: var(--color-steel);">No se pudo cargar la informacion: ${escapeHtml(e.message)} ` +
+      `<button class="btn btn-outline btn-sm" onclick="cargar()">Reintentar</button></td></tr>`;
   }
 }
 
